@@ -1,0 +1,13 @@
+question,answer,query
+1,316981,len(d)
+2,"{'Bengaluru': 32123771.74, 'Mumbai': 29164027.49, 'Gurugram': 17017372.66, 'Hyderabad': 16815852.52}",(s.gmv - s.refund).groupby(s.city).sum().round(2).sort_values(ascending=False).to_dict()
+3,16.89,"round(len(night) / len(s) * 100, 2)"
+4,"{'day': 575.3, 'night': 475.08}","s.groupby(""period"").gmv.mean().round(2).to_dict()"
+5,"{'day': 66.58, 'night': 80.31}",(s.delivered_minutes <= s.promised_minutes).groupby(s.period).mean().mul(100).round(2).to_dict()
+6,"{'day': 97.17, 'night': -21.52}","((s.groupby(""period"").cm.sum() - pd.Series({""day"": 0, ""night"": store_cost.sum()})) / s.period.value_counts()).round(2).to_dict()"
+7,{'Hyderabad': -52.14},"((night.groupby(""city"").cm.sum() - store_cost) / night.city.value_counts()).round(2).sort_values().head(1).to_dict()"
+8,85.72,"round((night.customer_id.value_counts() >= 2).mean() * 100, 2)"
+9,"{'day': 1.81, 'night': 2.72}","(s.groupby(""period"").refund.sum() / s.groupby(""period"").gmv.sum() * 100).round(2).to_dict()"
+10,3702,"len(raw) - len(raw.drop_duplicates(subset=""order_id""))"
+11,102224,"int(raw.created_at.str.strip().str.endswith(""Z"").sum())"
+12,"{'free_delivery': 0.7467, 'control': 0.6501, 'lift_pct': 14.85}","(lambda p: {**p.round(4).to_dict(), ""lift_pct"": round((p[""free_delivery""] / p[""control""] - 1) * 100, 2)})(night.customer_id.map(grp).value_counts() / grp.value_counts())"
